@@ -1,26 +1,74 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ikonik-red: #DC2626;
+  --color-ikonik-red-dark: #B91C1C;
+  --color-ikonik-red-light: #EF4444;
+  --color-ikonik-black: #0A0A0A;
+  --color-ikonik-dark: #111111;
+  --color-ikonik-card: #1A1A1A;
+  --color-ikonik-border: #2A2A2A;
+  --color-ikonik-text: #E5E5E5;
+  --color-ikonik-muted: #888888;
+  --color-ikonik-green: #22C55E;
+  --color-ikonik-green-dark: #16A34A;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #2A2A2A #0A0A0A;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #0A0A0A;
+  color: #E5E5E5;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse-red {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.4); }
+  50% { box-shadow: 0 0 0 8px rgba(220, 38, 38, 0); }
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.5s ease-out forwards;
+}
+
+.animate-slide-up {
+  animation: slide-up 0.6s ease-out forwards;
+}
+
+.animate-pulse-red {
+  animation: pulse-red 2s infinite;
+}
+
+.market-card {
+  transition: all 0.2s ease;
+}
+
+.market-card:hover {
+  transform: translateY(-2px);
+  border-color: #DC2626;
+}
+
+.price-bar-yes {
+  background: linear-gradient(90deg, #22C55E, #16A34A);
+}
+
+.price-bar-no {
+  background: linear-gradient(90deg, #DC2626, #B91C1C);
+}
+
+.hero-gradient {
+  background: radial-gradient(ellipse at top, rgba(220, 38, 38, 0.15) 0%, transparent 60%);
 }
